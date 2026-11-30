@@ -11,7 +11,7 @@ const generateToken = (id) => {
 // @route   POST /api/auth/register
 // @access  Public
 const register = async (req, res) => {
-  const { name, email, password, address, role } = req.body;
+  const { name, email, password, address } = req.body;
 
   try {
     // Check if user exists
@@ -29,7 +29,7 @@ const register = async (req, res) => {
       email,
       password,
       address,
-      role: role || 'user'
+      role: 'user' // public signup can never choose a role; admins create other roles via POST /api/users
     });
 
     const token = generateToken(user.id);

@@ -95,7 +95,12 @@ DB_PASSWORD=<your MySQL password>
 CLIENT_URL=http://localhost:5173
 ```
 
-To get the first admin, register with `"role": "admin"` in the request body. That works because the public register endpoint accepts a `role` field (see the security note under "Honest limits").
+Public signup always creates a normal `user`; a `role` in the request is rejected. Create the first admin from the command line, then create store owners and more admins from the admin dashboard:
+
+```bash
+cd server
+ADMIN_PASSWORD='Strong#Pass1' npm run create-admin -- you@example.com "Your Full Name Here"
+```
 
 ## Verify it yourself
 
@@ -112,7 +117,6 @@ Nothing here tests the API, the rating rules or the role checks, so those are un
 - **No tests.** An earlier version of this README listed a `server/tests` folder; it does not exist.
 - **Demo mode is fake.** It does not talk to the server; it writes a token to the browser. Do not treat it as an authentication feature.
 - **8,661 `node_modules` files are committed.** Remove them from git and ignore them. Earlier `.env` files were also committed and have since been removed from history; rotate any secret that was ever in them.
-- **Privilege escalation on signup.** `POST /api/auth/register` accepts an optional `role` (`admin`, `user` or `store_owner`) from the request body and stores it (`authController.js` line 32, `validationMiddleware.js` line 29). Anyone can register as an admin. Fix this before any real use: ignore `role` on public registration and let only an admin set it.
 - **No automated migrations.** Tables come from `sequelize.sync` and a schema change needs a manual step.
 - **No rate limiting or `helmet`** on the API, and CORS depends on `CLIENT_URL`.
 - **Client lint is red** (11 errors), and `client/src/services/demoDataService.js` is an empty file.
@@ -120,12 +124,11 @@ Nothing here tests the API, the rating rules or the role checks, so those are un
 
 ## What is left to do
 
-1. Stop accepting `role` on public registration.
-2. Remove `node_modules` from git and add a `.gitignore` rule.
-3. Write API tests for auth, the rating rules (one per user per store, range 1 to 5) and the role checks.
-4. Replace demo mode with a seed script and real demo accounts.
-5. Add `helmet`, rate limiting and migrations.
-6. Fix the lint errors and the empty demo file.
+1. Remove `node_modules` from git and add a `.gitignore` rule.
+2. Write API tests for auth, the rating rules (one per user per store, range 1 to 5) and the role checks.
+3. Replace demo mode with a seed script and real demo accounts.
+4. Add `helmet`, rate limiting and migrations.
+5. Fix the lint errors and the empty demo file.
 
 ## How AI was used
 
