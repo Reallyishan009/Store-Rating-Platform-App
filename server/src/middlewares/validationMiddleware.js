@@ -29,6 +29,9 @@ const registerSchema = Joi.object({
   role: Joi.string().valid('admin', 'user', 'store_owner').optional()
 });
 
+// Public signup: no role field. Joi rejects it, and the controller forces 'user' anyway.
+const publicRegisterSchema = registerSchema.fork('role', () => Joi.forbidden());
+
 const loginSchema = Joi.object({
   email: Joi.string().email().required(),
   password: Joi.string().required()
@@ -61,6 +64,7 @@ const passwordUpdateSchema = Joi.object({
 module.exports = {
   validate,
   registerSchema,
+  publicRegisterSchema,
   loginSchema,
   storeSchema,
   ratingSchema,
