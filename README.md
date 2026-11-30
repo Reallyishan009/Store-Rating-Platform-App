@@ -18,7 +18,6 @@ Every number below comes from a real run on 2026-11-30, in this repository.
 | Code | about 8,000 lines of JavaScript and JSX written by the author, 3 commits from 2025-08-26 |
 | Server | Express 4, Sequelize 6, MySQL 8, Joi, JWT, bcryptjs; 5 route groups, 3 models, 4 controllers |
 | Client | React 19, Redux Toolkit, React Router 6; 3 dashboards, login, signup and a store detail page |
-| Committed `node_modules` | **8,661 files are tracked in git** |
 | Deployed | no URL is recorded |
 
 ## Who it is for
@@ -116,7 +115,7 @@ Nothing here tests the API, the rating rules or the role checks, so those are un
 
 - **No tests.** An earlier version of this README listed a `server/tests` folder; it does not exist.
 - **Demo mode is fake.** It does not talk to the server; it writes a token to the browser. Do not treat it as an authentication feature.
-- **8,661 `node_modules` files are committed.** Remove them from git and ignore them. Earlier `.env` files were also committed and have since been removed from history; rotate any secret that was ever in them.
+- Earlier `.env` files were also committed and have since been removed from history; rotate any secret that was ever in them.
 - **No automated migrations.** Tables come from `sequelize.sync` and a schema change needs a manual step.
 - **No rate limiting or `helmet`** on the API, and CORS depends on `CLIENT_URL`.
 - **Client lint is red** (11 errors), and `client/src/services/demoDataService.js` is an empty file.
@@ -124,11 +123,10 @@ Nothing here tests the API, the rating rules or the role checks, so those are un
 
 ## What is left to do
 
-1. Remove `node_modules` from git and add a `.gitignore` rule.
-2. Write API tests for auth, the rating rules (one per user per store, range 1 to 5) and the role checks.
-3. Replace demo mode with a seed script and real demo accounts.
-4. Add `helmet`, rate limiting and migrations.
-5. Fix the lint errors and the empty demo file.
+1. Write API tests for auth, the rating rules (one per user per store, range 1 to 5) and the role checks.
+2. Replace demo mode with a seed script and real demo accounts.
+3. Add `helmet`, rate limiting and migrations.
+4. Fix the lint errors and the empty demo file.
 
 ## How AI was used
 
