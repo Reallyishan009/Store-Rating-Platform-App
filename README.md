@@ -19,7 +19,7 @@ This is a complete store rating platform that enables users to discover, rate, a
 - Complete CRUD operations for users
 - Advanced search and filtering capabilities
 - Role assignment and management
-- Real-time dashboard analytics
+- Dashboard analytics
 
 ### 🏪 Store Management
 - Store registration and profile management
@@ -28,10 +28,10 @@ This is a complete store rating platform that enables users to discover, rate, a
 - Store owner assignment
 
 ### ⭐ Rating System
-- 1-5 star rating system
-- Real-time rating updates
-- Rating modification capabilities
-- Comprehensive rating analytics
+- 1-5 star rating system (integer, validated on the server)
+- Rating updates reflected after each submit
+- Rating modification and deletion
+- Rating analytics for admins and store owners
 
 ### 📊 Analytics Dashboard
 - **Admin Dashboard**: Platform-wide statistics and user management
@@ -51,27 +51,27 @@ This is a complete store rating platform that enables users to discover, rate, a
 - **React 19** with **Vite** build tool
 - **Redux Toolkit** for state management
 - **React Router** for navigation
-- **Tailwind CSS** for styling
+- Plain CSS (Inter, Poppins, Roboto fonts; Material Icons)
 - **Axios** for API communication
 
 ### Development Tools
 - **ESLint** for code quality
 - **Nodemon** for development server
-- **Jest** for testing
+- **Jest** and **Supertest** are installed for backend tests (no tests written yet)
 - **Morgan** for request logging
 
 ## 🚀 Quick Start
 
 ### Prerequisites
-- Node.js (v16+)
+- Node.js 18+
 - MySQL (v8.0+)
 - npm or yarn
 
 ### 1. Installation
 ```bash
 # Clone the repository
-git clone <repository-url>
-cd store-rating-platform
+git clone https://github.com/Reallyishan009/Store-Rating-Platform-App.git
+cd Store-Rating-Platform-App
 
 # Install backend dependencies
 cd server
@@ -168,7 +168,8 @@ The application includes a comprehensive demo mode for easy evaluation:
 
 ## 🔒 Security Features
 
-- **Password Requirements**: 8-16 characters, uppercase, special character
+- **Password Requirements**: 8-16 characters, at least one uppercase letter and one special character
+- **Name Requirements**: 10-60 characters; address up to 400
 - **JWT Authentication** with secure token management
 - **Input Validation** on both client and server
 - **SQL Injection Protection** via Sequelize ORM
@@ -179,16 +180,14 @@ The application includes a comprehensive demo mode for easy evaluation:
 
 ### Design Principles
 - **Responsive Design**: Works seamlessly on all devices
-- **Modern UI**: Clean, professional interface with Tailwind CSS
+- **Modern UI**: Clean, professional interface with custom CSS
 - **Intuitive Navigation**: Clear user flows and navigation patterns
-- **Real-time Updates**: Instant feedback and data updates
 - **Error Handling**: Comprehensive error messages and validation
 
 ### Accessibility
 - **Material Icons** for clear visual communication
 - **Consistent Color Coding** for different user roles
-- **Readable Typography** with proper contrast ratios
-- **Keyboard Navigation** support
+- **Readable Typography** (Inter, Poppins)
 
 ## 🏗 Architecture
 
@@ -201,17 +200,17 @@ store-rating-platform/
 │   │   ├── pages/         # Page components
 │   │   ├── redux/         # State management
 │   │   ├── services/      # API services
-│   │   ├── hooks/         # Custom React hooks
-│   │   └── utils/         # Utility functions
+│   │   ├── hooks/         # useFormValidation, useFilter, useSort
+│   │   └── utils/         # Client-side validators, API client
 │   └── public/            # Static assets
 ├── server/                # Express backend
 │   ├── src/
 │   │   ├── controllers/   # Route handlers
 │   │   ├── models/        # Database models
 │   │   ├── routes/        # API routes
-│   │   ├── middlewares/   # Custom middleware
-│   │   └── config/        # Configuration files
-│   └── tests/             # Backend tests
+│   │   ├── middlewares/   # Auth, Joi validation, error handling
+│   │   ├── utils/         # Logger
+│   │   └── config/        # Database connection (tables are created on start)
 └── README.md
 ```
 
@@ -227,7 +226,7 @@ store-rating-platform/
 # Backend
 npm run dev      # Development server with auto-reload
 npm start        # Production server
-npm test         # Run test suite
+npm test         # Jest (no test files yet)
 
 # Frontend  
 npm run dev      # Development server
@@ -239,19 +238,18 @@ npm run lint     # Code quality check
 ### Code Quality
 - **ESLint** configuration for consistent code style
 - **Input validation** on all forms and API endpoints
-- **Error boundaries** for graceful error handling
-- **Type checking** with PropTypes where applicable
+- **Joi** schemas validate request bodies on the server
 
 ## 🎯 Interview Highlights
 
 ### Technical Competencies Demonstrated
-1. **Full-Stack Development**: Complete MERN-like stack implementation
+1. **Full-Stack Development**: Complete React + Express + MySQL implementation
 2. **Database Design**: Normalized schema with proper relationships
 3. **Authentication & Security**: JWT implementation with role-based access
 4. **State Management**: Redux Toolkit for complex state handling
 5. **API Design**: RESTful API with proper HTTP methods and status codes
 6. **Modern React**: Hooks, functional components, and modern patterns
-7. **Responsive Design**: Mobile-first approach with Tailwind CSS
+7. **Responsive Design**: Custom CSS layouts
 8. **Error Handling**: Comprehensive error management throughout the stack
 
 ### Best Practices Implemented
